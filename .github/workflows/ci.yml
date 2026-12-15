@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, develop, "lab*", "feature/**"]
+    branches: [master, main, develop, "lab*", "feature/**"]
   pull_request:
-    branches: [main, develop]
+    branches: [master, main, develop]
   workflow_dispatch:
 
 concurrency:
@@ -33,15 +33,23 @@ jobs:
         run: npm run typecheck
 
   sonar:
-    name: SonarQube
+    name: SonarQube (quality gate)
     runs-on: ubuntu-latest
     needs: [typecheck]
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Сканирование SonarQube
+      - name: Проверить наличие секретов SonarQube
+        if: ${{ env.SONAR_TOKEN == '' }}
+        run: echo "::warning::SONAR_TOKEN не задан — сканирование SonarQube пропущено; quality gate включится после добавления секретов репозитория."
+
+      - name: Сканирование SonarQube с ожиданием quality gate
+        if: ${{ env.SONAR_TOKEN != '' }}
         uses: SonarSource/sonarqube-scan-action@v5
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
