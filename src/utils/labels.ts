@@ -1,6 +1,6 @@
 import type { UserLevel } from "../api/client";
 
-/** Русские подписи к значениям API (согласовано с прототипом ЛР5 и отчётом A для B). */
+/** Русские подписи к значениям API (согласовано с прототипом ЛР5). */
 
 const MUSCLE_LABELS: Record<string, string> = {
   Abdominals: "Пресс",

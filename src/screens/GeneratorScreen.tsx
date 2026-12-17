@@ -51,7 +51,7 @@ export function GeneratorScreen() {
 
       <AlertBanner
         kind="info"
-        message="Быстрый старт: выберите целевые мышцы. Подбор безопасного плана (POST /api/workouts/generate) подключается в Спринте 2."
+        message="Быстрый старт: выберите целевые мышцы. Подбор безопасного плана (POST /api/workouts/generate) будет подключён на следующем этапе."
       />
 
       <Card>
@@ -152,7 +152,7 @@ export function GeneratorScreen() {
         disabled={selectedMuscles.length === 0}
         onPress={() =>
           setNotice(
-            "Генерация безопасного плана (POST /api/workouts/generate) будет подключена в Спринте 2. Выбранные мышцы: " +
+            "Генерация безопасного плана (POST /api/workouts/generate) будет подключена на следующем этапе. Выбранные мышцы: " +
               selectedMuscles.map(muscleLabel).join(", ")
           )
         }
